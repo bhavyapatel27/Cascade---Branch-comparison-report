@@ -21,8 +21,11 @@
 .filters.custom-active{grid-template-columns:minmax(245px,1.2fr) minmax(165px,1fr) minmax(165px,1fr) minmax(240px,1.2fr) 39px 39px}
 .filters .field,.filters.custom-active .range-field{width:100%;min-width:0}
 .filters .field select,.filters .field input,.filters.custom-active .date input{flex:1;width:100%;min-width:0}
+.filters .branch-menu input[type="checkbox"]{flex:0 0 15px;width:15px;height:15px;margin:0}
 .branch-trigger{min-width:0}
 .download svg{color:#008160;flex:none}
+.go,.reset{display:inline-flex;align-items:center;justify-content:center;padding:0}
+.go svg,.reset svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kpi-card:nth-child(1){--metric-color:#e89a36;--bar-color:#fcf4e8}
 .kpi-card:nth-child(2){--metric-color:#8aa3dc;--bar-color:#eff3fb}
 .kpi-card:nth-child(3){--metric-color:#05a99d;--bar-color:#e3f7f4}
@@ -32,10 +35,10 @@
 .kpi-card:after{background:var(--bar-color);box-shadow:-14px 7px var(--bar-color),14px -8px var(--bar-color)}
 .period-tools:has(#periodLabel:empty){display:none}
 /* Match the table and card typography used by the other reports. */
-.kpi-card{min-height:150px}
-.kpi-label{font-size:20px;line-height:1.25;min-height:50px}
-.kpi-value{font-size:25px}
-.kpi-branch{font-size:16px;line-height:1.35;display:block;overflow:visible;overflow-wrap:anywhere}
+.kpi-card{min-height:138px}
+.kpi-label{font-size:17px;line-height:1.3;min-height:44px}
+.kpi-value{font-size:24px}
+.kpi-branch{font-size:13px;line-height:1.4;display:block;overflow:visible;overflow-wrap:anywhere}
 .report-card{padding:22px;border-radius:8px}
 .table-wrap{overflow-x:auto;border:1px solid #d9e0e8;border-radius:7px}
 .table{min-width:1080px;font-size:14px}
@@ -43,6 +46,9 @@
 .table td{height:37px;padding:8px 16px;border-bottom:1px solid #e7ecf2;color:#17212f;background:#fff;font-size:14px;font-weight:500}
 .table tbody tr:last-child td{border-bottom:0}
 .table tbody tr:hover td{background:#f6fffb}
+.sort-button{border:0;padding:0;background:transparent;color:inherit;font:inherit;text-align:left;white-space:nowrap}
+.sort-button span{font-size:12px;font-weight:400}
+.sort-button:hover,.sort-button:focus-visible{color:#004f3b;text-decoration:underline}
 .summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:center}
 .summary #count{text-align:center}.summary .pages{justify-content:flex-end}
 .entries-picker{display:flex;align-items:center;gap:7px;white-space:nowrap}
@@ -199,12 +205,13 @@
         </div>
       </div>
     </header>
-<main class="workspace"><div class="heading"><h1>Branch Comparison Report</h1><p>Compare ordering performance across your pharmacy branches.</p><button class="download" id="download" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 18v2h14v-2"/></svg>Download</button></div>
-<form class="filters" id="filters"><label class="field range-field"><span>Date Range <small class="range-hint" id="rangeHint" hidden>MAX 3 MONTHS</small></span><select id="dateRange" aria-label="Date range"><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="last7">7 Days</option><option value="month" selected>This Month</option><option value="custom">Custom</option></select></label><label class="field date custom-range" hidden><span>From</span><input id="from" type="date" aria-label="From date"></label><label class="field date custom-range" hidden><span>To</span><input id="to" type="date" aria-label="To date"></label><div class="field branch-field"><span>Branches</span><button class="branch-trigger" type="button" id="branchButton" aria-expanded="false" aria-controls="branchMenu">All branches</button><div class="branch-menu" id="branchMenu" hidden></div></div><button type="submit" class="go" aria-label="Search">⌕</button><button type="button" class="reset" id="reset" aria-label="Reset filters">↺</button></form>
+<main class="workspace"><div class="heading"><h1>Branch Comparison Report</h1><p>Compare ordering performance across your pharmacies.</p><button class="download" id="download" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 18v2h14v-2"/></svg>Download</button></div>
+<form class="filters" id="filters"><label class="field range-field"><span>Date Range <small class="range-hint" id="rangeHint" hidden>MAX 3 MONTHS</small></span><select id="dateRange" aria-label="Date range"><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="last7">7 Days</option><option value="month" selected>This Month</option><option value="custom">Custom</option></select></label><label class="field date custom-range" hidden><span>From</span><input id="from" type="date" aria-label="From date"></label><label class="field date custom-range" hidden><span>To</span><input id="to" type="date" aria-label="To date"></label><div class="field branch-field"><span>Pharmacy</span><button class="branch-trigger" type="button" id="branchButton" aria-expanded="false" aria-controls="branchMenu">All Pharmacies</button><div class="branch-menu" id="branchMenu" hidden></div></div><button type="submit" class="go" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg></button><button type="button" class="reset" id="reset" aria-label="Reset filters" title="Reset filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg></button></form>
 <p class="range-error" id="rangeError" role="alert" hidden></p>
-<section class="kpi-grid" id="kpiCards" aria-label="Branch comparison summary"></section>
-<section class="report-card" aria-label="Branch comparison"><div class="table-tools period-tools"><span id="periodLabel"></span></div><div class="table-wrap"><table class="table"><thead><tr><th>Branch Name</th><th>Orders Placed</th><th>Products Ordered</th><th>Received Qty</th><th>Overall Spend</th><th>Savings</th><th>Avg. Order Value</th><th>Top Supplier</th></tr></thead><tbody id="rows"></tbody></table></div><div class="summary"><label class="entries-picker">Show <select id="pageSize" aria-label="Entries per page"><option>10</option><option>5</option><option>25</option></select> entries</label><span id="count"></span><div class="pages" id="pages"></div></div></section>
-<section class="help"><div class="info" aria-hidden="true">i</div><div class="help-body"><div><h2>About this report</h2><p><strong>Products Ordered:</strong> Each product is counted once per pharmacy.</p><p><strong>Top Supplier:</strong> The supplier that fulfilled the most orders. All tied suppliers are shown.</p></div><div class="help-right"><div class="activity-key" aria-label="Branch activity legend"><span><i class="activity-dot" aria-hidden="true"></i>Orders placed</span><span><i class="activity-dot no-orders" aria-hidden="true"></i>No orders placed</span></div></div></div></section>
+<section class="kpi-grid" id="kpiCards" aria-label="Pharmacy comparison summary"></section>
+<section class="report-card" aria-label="Pharmacy comparison results"><div class="table-tools period-tools"><span id="periodLabel"></span></div><div class="table-wrap"><table class="table"><thead><tr><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="name">Pharmacy Name <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="orders">Orders Placed <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="productsOrdered">Products Ordered <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="receivedQty">Received Qty <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="spend">Overall Spend <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="savings">Savings <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="averageOrderValue">Avg. Order Value <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="topSupplier">Top Supplier <span aria-hidden="true">↕</span></button></th></tr></thead><tbody id="rows"></tbody></table></div><div class="summary"><label class="entries-picker">Show <select id="pageSize" aria-label="Entries per page"><option>10</option><option>5</option><option>25</option></select> entries</label><span id="count"></span><div class="pages" id="pages"></div></div></section>
+<section class="help"><div class="info" aria-hidden="true">i</div><div class="help-body"><div><h2>About this report</h2><p><strong>Products Ordered:</strong> Each product is counted once per pharmacy.</p><p><strong>Top Supplier:</strong> The supplier that fulfilled the most orders. All tied suppliers are shown.</p></div><div class="help-right"><div class="activity-key" aria-label="Pharmacy activity legend"><span><i class="activity-dot" aria-hidden="true"></i>Orders placed</span><span><i class="activity-dot no-orders" aria-hidden="true"></i>No orders placed</span></div></div></div></section>
+<footer class="footer">&copy; 2019-2026 Cascade Plus. All rights reserved. Powered by LuxshTech.</footer>
 <script>
 (() => {
   'use strict';
@@ -221,7 +228,7 @@
   const number = value => value.toLocaleString('en-GB');
   const escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const dayMs = 86400000;
-  let selected = new Set(branches), applied = [], appliedRange, page = 1, showSelectedPeriod = false;
+  let selected = new Set(branches), applied = [], appliedRange, page = 1, showSelectedPeriod = false, sortKey = null, sortAscending = true;
   const menu = $('#branchMenu'), trigger = $('#branchButton');
 
   function dateKey(date) {
@@ -296,12 +303,12 @@
     });
   }
   function drawMenu() {
-    menu.innerHTML = '<label><input type="checkbox" id="allBranches"> <strong>All branches</strong></label>' +
+    menu.innerHTML = '<label><input type="checkbox" id="allBranches"> <strong>All Pharmacies</strong></label>' +
       branches.map((name, index) => `<label><input type="checkbox" data-index="${index}" ${selected.has(name) ? 'checked' : ''}>${escapeHtml(name)}</label>`).join('');
     const all = $('#allBranches');
     all.checked = selected.size === branches.length;
     all.indeterminate = selected.size > 0 && selected.size < branches.length;
-    trigger.textContent = selected.size === branches.length ? 'All branches' : `${selected.size} ${selected.size === 1 ? 'branch' : 'branches'} selected`;
+    trigger.textContent = selected.size === branches.length ? 'All Pharmacies' : selected.size === 0 ? 'Select pharmacies' : selected.size === 1 ? Array.from(selected)[0] : `${selected.size} Pharmacies`;
     all.onchange = () => { selected = all.checked ? new Set(branches) : new Set(); drawMenu(); };
     menu.querySelectorAll('[data-index]').forEach(input => { input.onchange = () => {
       const name = branches[Number(input.dataset.index)];
@@ -323,11 +330,26 @@
       return `<article class="kpi-card"><div class="kpi-content"><div class="kpi-label">${escapeHtml(metric.title)}</div><div class="kpi-value">${highest === null ? '—' : metric.format(highest)}</div><div class="kpi-branch" title="${escapeHtml(leaders.join(', '))}">${leaders.length ? escapeHtml(leaders.join(', ')) : 'No orders for this period'}</div></div></article>`;
     }).join('');
   }
+  function sortedRows() {
+    if (!sortKey) return applied.slice();
+    const getValue = row => sortKey === 'averageOrderValue' ? (row.orders ? row.spend / row.orders : null) : row[sortKey];
+    return applied.slice().sort((a, b) => {
+      const left = getValue(a), right = getValue(b);
+      if (left === null || right === null) return left === right ? 0 : left === null ? 1 : -1;
+      const comparison = typeof left === 'number' ? left - right : String(left).localeCompare(String(right), 'en-GB', {sensitivity:'base'});
+      return (sortAscending ? comparison : -comparison) || a.name.localeCompare(b.name, 'en-GB');
+    });
+  }
   function draw() {
     const size = Number($('#pageSize').value), total = applied.length, count = Math.max(1, Math.ceil(total / size));
     page = Math.min(page, count);
-    const start = (page - 1) * size, visible = applied.slice(start, start + size);
-    $('#rows').innerHTML = visible.length ? visible.map(x => `<tr><td><div class="branch-cell"><span class="activity-dot ${x.orders ? '' : 'no-orders'}" tabindex="0" role="img" aria-label="${x.orders ? 'Orders placed' : 'No orders placed'}" title="${x.orders ? 'Orders placed' : 'No orders placed'}"></span><span>${escapeHtml(x.name)}</span></div></td><td>${number(x.orders)}</td><td>${number(x.productsOrdered)}</td><td>${number(x.receivedQty)}</td><td>${money(x.spend)}</td><td>${money(x.savings)}</td><td>${x.orders ? money(x.spend / x.orders) : '—'}</td><td>${escapeHtml(x.topSupplier)}</td></tr>`).join('') : '<tr><td class="empty" colspan="8">No branches match the selected filters.</td></tr>';
+    const start = (page - 1) * size, visible = sortedRows().slice(start, start + size);
+    document.querySelectorAll('.sort-button').forEach(button => {
+      const active = button.dataset.sort === sortKey;
+      button.parentElement.setAttribute('aria-sort', active ? (sortAscending ? 'ascending' : 'descending') : 'none');
+      button.querySelector('span').textContent = active ? (sortAscending ? '↑' : '↓') : '↕';
+    });
+    $('#rows').innerHTML = visible.length ? visible.map(x => `<tr><td><div class="branch-cell"><span class="activity-dot ${x.orders ? '' : 'no-orders'}" tabindex="0" role="img" aria-label="${x.orders ? 'Orders placed' : 'No orders placed'}" title="${x.orders ? 'Orders placed' : 'No orders placed'}"></span><span>${escapeHtml(x.name)}</span></div></td><td>${number(x.orders)}</td><td>${number(x.productsOrdered)}</td><td>${number(x.receivedQty)}</td><td>${money(x.spend)}</td><td>${money(x.savings)}</td><td>${x.orders ? money(x.spend / x.orders) : '—'}</td><td>${escapeHtml(x.topSupplier)}</td></tr>`).join('') : '<tr><td class="empty" colspan="8">No pharmacies match the selected filters.</td></tr>';
     $('#count').textContent = total ? `Showing ${start + 1} to ${start + visible.length} of ${total} entries` : 'Showing 0 to 0 of 0 entries';
     $('#pages').innerHTML = `<button data-page="${page - 1}" ${page === 1 ? 'disabled' : ''} aria-label="Previous page">‹</button>` + Array.from({length:count}, (_, i) => `<button data-page="${i+1}" class="${page === i+1 ? 'active' : ''}">${i+1}</button>`).join('') + `<button data-page="${page+1}" ${page === count ? 'disabled' : ''} aria-label="Next page">›</button>`;
     const format = key => new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(parseDate(key));
@@ -352,14 +374,20 @@
   $('#filters').onsubmit = event => { event.preventDefault(); menu.hidden = true; trigger.setAttribute('aria-expanded', 'false'); apply(); };
   $('#reset').onclick = () => {
     HTMLFormElement.prototype.reset.call($('#filters'));
+    sortKey = null; sortAscending = true;
     selected = new Set(branches);
     const defaults = presetRange('month'); $('#from').value = defaults.start; $('#to').value = defaults.end;
     drawMenu(); renderRangeControls(); apply(false);
   };
   $('#pageSize').onchange = () => { page = 1; draw(); };
+  document.querySelectorAll('.sort-button').forEach(button => { button.onclick = () => {
+    if (sortKey === button.dataset.sort) sortAscending = !sortAscending;
+    else { sortKey = button.dataset.sort; sortAscending = true; }
+    page = 1; draw();
+  }; });
   $('#download').onclick = () => {
-    const rows = [['Branch Name','Activity','Orders Placed','Products Ordered','Received Qty','Overall Spend','Savings','Average Order Value','Top Supplier'],
-      ...applied.map(x => [x.name,x.orders ? 'Active' : 'Inactive',x.orders,x.productsOrdered,x.receivedQty,x.spend.toFixed(2),x.savings.toFixed(2),x.orders ? (x.spend / x.orders).toFixed(2) : '',x.topSupplier])];
+    const rows = [['Pharmacy Name','Order Activity','Orders Placed','Products Ordered','Received Qty','Overall Spend','Savings','Average Order Value','Top Supplier'],
+      ...sortedRows().map(x => [x.name,x.orders ? 'Orders placed' : 'No orders placed',x.orders,x.productsOrdered,x.receivedQty,x.spend.toFixed(2),x.savings.toFixed(2),x.orders ? (x.spend / x.orders).toFixed(2) : '',x.topSupplier])];
     const csv = rows.map(row => row.map(value => '"' + String(value).replace(/"/g, '""') + '"').join(',')).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
     a.download = 'branch-comparison-report.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
