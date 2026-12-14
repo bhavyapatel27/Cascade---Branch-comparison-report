@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CASCADE Branch Comparison Report</title>
+<style>
+:root{font-family:"Segoe UI",Arial,sans-serif;color:#0c1c31;background:#f3f6f5;font-size:14px}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #078764;outline-offset:2px}.topbar{min-height:66px;display:flex;align-items:center;gap:55px;padding:0 3%;background:#101b2d;color:#fff}.logo{width:62px;height:52px;object-fit:contain}.nav{display:flex;gap:16px;align-items:center;flex:1}.nav span{font-size:12px;font-weight:700;padding:11px 14px}.nav .active{background:#073c37;border:1px solid #008b68;border-radius:6px}.account{font-size:12px;font-weight:700;color:#e1fff4;border:1px solid #166858;border-radius:6px;padding:10px 13px}.workspace{max-width:1680px;margin:auto;padding:27px 30px 40px}.heading{display:flex;align-items:center;gap:22px;margin-bottom:14px}.heading h1{margin:0;font-size:26px;font-weight:650}.heading p{margin:0;color:#53677e;font-size:13px;flex:1}.download,.reset{background:#fff;color:#0c1c31;border:1px solid #cfdae5;border-radius:6px;padding:10px 14px;font-weight:600}.download{box-shadow:0 3px 8px #1424320c}.download span{color:#007c5b;margin-right:7px;font-size:17px}.notice{margin:0 0 12px;color:#61748b;font-size:12px}.filters{position:relative;display:flex;align-items:flex-end;gap:10px;background:#fff;border:1px solid #d6e1e9;border-top:3px solid #007b59;border-radius:7px;padding:13px;margin-bottom:16px;box-shadow:0 9px 20px #1831290b}.field{display:flex;align-items:center;height:38px;border:1px solid #d2dee8;border-radius:5px;background:#fff;min-width:0}.field>span{display:flex;align-items:center;align-self:stretch;padding:0 10px;color:#203450;background:#f7f9fb;border-right:1px solid #d2dee8;font-size:10px;font-weight:700;text-transform:uppercase;white-space:nowrap}.field input,.field select{height:36px;border:0;padding:0 10px;color:#102039;background:transparent;min-width:0}.date input{width:140px}.branch-field{flex:1;position:relative}.branch-trigger{height:36px;flex:1;min-width:180px;border:0;background:#fff;text-align:left;padding:0 11px;color:#102039}.branch-trigger:after{content:'▾';float:right}.branch-menu{position:absolute;top:42px;left:0;z-index:5;width:min(360px,90vw);max-height:300px;overflow:auto;padding:5px;background:#fff;border:1px solid #d2dee8;border-radius:6px;box-shadow:0 10px 22px #10203925}.branch-menu[hidden]{display:none}.branch-menu label{display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:4px;font-size:12px}.branch-menu label:hover{background:#e8f7ef}.branch-menu input{width:15px;height:15px;accent-color:#007b59;margin:0}.search{min-width:180px;flex:1}.search input{width:100%}.go{height:38px;width:39px;border:0;border-radius:6px;color:#fff;background:#007b59;font-size:18px}.reset{height:38px;padding:0 12px;color:#007b59;font-size:18px}.report-card{background:white;border:1px solid #d6e1e9;border-radius:7px;padding:14px 18px 18px;box-shadow:0 10px 23px #132c230e}.report-title{margin:0 0 18px;text-align:center;color:#007759;font-size:17px;letter-spacing:.02em}.table-tools{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:12px}.table-tools select{padding:5px 20px 5px 8px;border:1px solid #d2dee8;border-radius:5px;background:#fff}.table-wrap{width:100%;overflow:auto}.table{width:100%;min-width:1150px;border-collapse:collapse;text-align:left;font-size:12px}.table th{padding:11px 12px;background:linear-gradient(#dbf4e7,#b9e8d0);color:#00684e;font-weight:700;white-space:nowrap}.table td{padding:12px;border-bottom:1px solid #dce6eb;vertical-align:middle}.table tr:hover td{background:#f5fbf8}.table td:not(:first-child){white-space:nowrap}.branch-link{border:0;padding:0;background:transparent;color:#007658;font-weight:700;text-align:left}.branch-link:hover{text-decoration:underline}.badge{display:inline-block;background:#e4f8ed;color:#087749;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:700}.badge.inactive{background:#fff3df;color:#a26000}.summary{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px}.pages{display:flex;gap:6px}.pages button{min-width:32px;height:32px;border:1px solid #d2dee8;border-radius:5px;background:white;color:#102039}.pages button.active{background:#007b59;color:#fff;border-color:#007b59}.pages button:disabled{opacity:.45;cursor:default}.help{display:flex;gap:13px;margin-top:16px;padding:15px 17px;background:#fff;border:1px solid #d6e1e9;border-top:3px solid #007b59;border-radius:7px}.info{display:grid;place-items:center;flex:none;width:28px;height:28px;background:#338b72;color:#fff;border-radius:50%;font-weight:700}.help h2{margin:0 0 5px;font-size:14px}.help p{margin:0;color:#5a6e86;font-size:12px;line-height:1.55}.footer{text-align:center;margin:24px 0 0;padding-top:18px;border-top:1px solid #d7e0e5;color:#7c8ea3;font-size:11px}.overlay{position:fixed;inset:0;z-index:10;background:#101b2d80;display:flex;justify-content:flex-end}.overlay[hidden]{display:none}.drawer{width:min(520px,100%);height:100%;overflow:auto;background:#fff;box-shadow:-10px 0 30px #0e203733}.drawer-header{display:flex;justify-content:space-between;align-items:flex-start;padding:22px;border-bottom:1px solid #dbe5ea}.drawer-header h2{font-size:17px;margin:0 0 5px}.drawer-header p{font-size:12px;color:#687a8f;margin:0}.close{background:#fff;border:1px solid #d2dee8;border-radius:5px;padding:6px 10px;color:#4f657b}.drawer-body{padding:22px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{border:1px solid #dce5ed;border-radius:7px;padding:14px}.metric span{display:block;color:#65758c;font-size:11px}.metric strong{display:block;font-size:19px;color:#007657;margin-top:5px}.drawer-note{margin-top:18px;color:#65758c;font-size:12px;line-height:1.5}.empty{text-align:center;color:#64748b;padding:22px!important}@media(max-width:900px){.nav{gap:0}.nav span{padding:9px 5px}.topbar{gap:12px}.workspace{padding:20px 14px}.heading{flex-wrap:wrap;gap:10px}.heading p{flex-basis:100%;order:3}.filters{flex-wrap:wrap}.branch-field,.search{flex:1 1 230px}}
+
+.activity-key{display:flex;align-items:center;gap:14px;color:#53677e;font-size:11px}.activity-key span{display:inline-flex;align-items:center;gap:6px}.activity-dot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:#00845f}.activity-dot.no-orders{background:#db921e}.branch-cell{display:flex;align-items:center;gap:8px;min-width:0}.activity-dot:focus-visible{outline:2px solid #087b61;outline-offset:3px}
+
+.help-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;flex:1}.help-right{display:flex;flex-direction:column;gap:5px}.help-right .activity-key{flex-direction:column;align-items:flex-start;gap:6px}@media(max-width:700px){.help-body{grid-template-columns:1fr;gap:10px}}
+[hidden]{display:none!important}.range-field{min-width:260px;flex:1}.range-field select{width:100%;flex:1}.range-hint{color:#d83232;font-size:9px;font-weight:700;margin-left:5px;text-transform:none}.range-error{margin:-8px 0 14px 3px;color:#ba2929;font-size:12px}.kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 16px}.kpi-card{position:relative;overflow:hidden;min-height:114px;background:#fff;border:1px solid #d6e1e9;border-radius:7px;padding:15px 16px;box-shadow:0 8px 20px #132c230c}.kpi-card:after{content:"";position:absolute;right:12px;bottom:0;width:9px;height:23px;border-radius:6px 6px 0 0;background:#e3f5ee;box-shadow:-14px 7px #eaf8f2,14px -8px #d8f1e7}.kpi-label{position:relative;z-index:1;min-height:33px;font-size:13px;font-weight:600;color:#203450;line-height:1.3}.kpi-value{position:relative;z-index:1;color:#007b59;font-size:23px;font-weight:700;line-height:1.3}.kpi-branch{position:relative;z-index:1;margin-top:4px;color:#61748b;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.table{min-width:1050px}@media(max-width:1200px){.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.range-field{flex-basis:100%}}
+.kpi-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.kpi-card{display:flex;align-items:flex-start;min-height:126px;padding:17px 18px;border-radius:7px;background:#fff;transition:box-shadow .15s ease}
+.kpi-card:hover{box-shadow:0 8px 22px rgba(23,33,47,.13)}.kpi-content{min-width:0;flex:1}.kpi-label{min-height:42px;color:#14253b;font-size:16px;font-weight:600;line-height:1.3}.kpi-value{color:#007b59;font-size:24px}.kpi-branch{font-size:12px;font-weight:700;line-height:1.4;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.filters.custom-active .range-field{flex:0 0 245px;min-width:245px}.filters.custom-active .date input{width:135px}
+.help-right{border-left:1px solid #d6e1e9;padding-left:24px}.help p+p{margin-top:4px}
+@media(max-width:1200px){.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.help-right{border-left:0;border-top:1px solid #d6e1e9;padding:10px 0 0}.filters.custom-active .range-field{flex:1 1 245px}}
+@media(max-width:460px){.kpi-grid{grid-template-columns:1fr}}
+/* Match the layout and components used by the existing reports. */
+.filters{display:grid;grid-template-columns:minmax(240px,1fr) minmax(240px,1fr) 39px 39px;align-items:center}
+.filters.custom-active{grid-template-columns:minmax(245px,1.2fr) minmax(165px,1fr) minmax(165px,1fr) minmax(240px,1.2fr) 39px 39px}
+.filters .field,.filters.custom-active .range-field{width:100%;min-width:0}
+.filters .field select,.filters .field input,.filters.custom-active .date input{flex:1;width:100%;min-width:0}
+.branch-trigger{min-width:0}
+.download svg{color:#008160;flex:none}
+.kpi-card:nth-child(1){--metric-color:#e89a36;--bar-color:#fcf4e8}
+.kpi-card:nth-child(2){--metric-color:#8aa3dc;--bar-color:#eff3fb}
+.kpi-card:nth-child(3){--metric-color:#05a99d;--bar-color:#e3f7f4}
+.kpi-card:nth-child(4){--metric-color:#8c58d5;--bar-color:#f3edfb}
+.kpi-card:nth-child(5){--metric-color:#427ed2;--bar-color:#eaf1fa}
+.kpi-card .kpi-value{color:var(--metric-color)}
+.kpi-card:after{background:var(--bar-color);box-shadow:-14px 7px var(--bar-color),14px -8px var(--bar-color)}
+.period-tools:has(#periodLabel:empty){display:none}
+/* Match the table and card typography used by the other reports. */
+.kpi-card{min-height:150px}
+.kpi-label{font-size:20px;line-height:1.25;min-height:50px}
+.kpi-value{font-size:25px}
+.kpi-branch{font-size:16px;line-height:1.35;display:block;overflow:visible;overflow-wrap:anywhere}
+.report-card{padding:22px;border-radius:8px}
+.table-wrap{overflow-x:auto;border:1px solid #d9e0e8;border-radius:7px}
+.table{min-width:1080px;font-size:14px}
+.table th{height:39px;padding:0 16px;background:linear-gradient(180deg,#d8f3e6 0%,#bdebd8 100%);font-size:13px}
+.table td{height:37px;padding:8px 16px;border-bottom:1px solid #e7ecf2;color:#17212f;background:#fff;font-size:14px;font-weight:500}
+.table tbody tr:last-child td{border-bottom:0}
+.table tbody tr:hover td{background:#f6fffb}
+.summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:center}
+.summary #count{text-align:center}.summary .pages{justify-content:flex-end}
+.entries-picker{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.entries-picker select{height:32px;padding:0 8px;border:1px solid #d2dee8;border-radius:5px;background:#fff;color:#102039}
+.help{gap:10px;padding:10px 14px}.help-body{grid-template-columns:minmax(0,2fr) minmax(150px,1fr);align-items:center;gap:16px}.help h2{margin-bottom:3px}.help p{line-height:1.4}.help p+p{margin-top:2px}.help-right{padding-left:16px;text-align:left}.activity-key{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
+@media(max-width:1050px){.filters.custom-active{grid-template-columns:repeat(3,minmax(0,1fr))}.filters:not(.custom-active){grid-template-columns:repeat(2,minmax(0,1fr)) 39px 39px}}
+@media(max-width:700px){.filters.custom-active,.filters:not(.custom-active){grid-template-columns:repeat(2,minmax(0,1fr))}.summary{grid-template-columns:1fr 1fr}.summary #count{text-align:right}.summary .pages{grid-column:1/-1}.help-body{grid-template-columns:1fr;align-items:stretch}.help-right{padding:8px 0 0}}
+</style><style>:root{--green:#047857;--ink:#17212f}    .app-shell { min-height: 100vh; }
+    .topbar {
+      min-height: 64px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 22px;
+      padding: 0 24px;
+      color: #fff;
+      background: #111827;
+      box-shadow: 0 2px 8px rgba(6, 95, 70, .2);
+    }
+    .brand { display: inline-flex; align-items: center; }
+    .brand-logo { width: auto; height: 48px; max-width: 124px; object-fit: contain; }
+    .main-nav { display: flex; align-items: flex-end; gap: 8px; align-self: stretch; overflow: visible; }
+    .main-nav a, .main-nav button, .profile-button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 8px 8px 0 0;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .main-nav a.active, .main-nav a:hover, .main-nav button:hover,
+    .nav-more:hover>.more-toggle, .nav-more:focus-within>.more-toggle { color: var(--green); background: #fff; }
+    .main-nav a.active { position: relative; margin-top: 12px; }
+    .nav-more { position: relative; display: inline-flex; align-items: flex-end; }
+    .more-toggle { gap: 8px; }
+    .more-toggle::after, .select-wrap::after {
+      content: "";
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid currentColor;
+    }
+    .more-menu {
+      position: absolute;
+      top: calc(100% - 1px);
+      left: 0;
+      z-index: 30;
+      min-width: 178px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px;
+      border-radius: 0 0 8px 8px;
+      background: #fff;
+      box-shadow: 0 16px 34px rgba(15, 23, 42, .2);
+    }
+    .nav-more:hover .more-menu, .nav-more:focus-within .more-menu { display: flex; }
+    .main-nav .more-menu a { min-height: 38px; border-radius: 6px; padding: 0 12px; color: var(--ink); background: transparent; }
+    .main-nav .more-menu a:hover, .main-nav .more-menu a:focus-visible { color: #fff; background: var(--green); }
+    .profile-button {
+      min-height: 36px;
+      gap: 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      color: #fff;
+      background: rgba(255, 255, 255, .12);
+    }
+    .profile-button::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    .account-menu { position: relative; justify-self: end; }
+    .account-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 60;
+      width: min(232px, calc(100vw - 24px));
+      display: none;
+      flex-direction: column;
+      padding: 8px 0;
+      border-radius: 8px;
+      color: rgba(255, 255, 255, .9);
+      background: #0f1726;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, .28);
+    }
+    .account-menu.is-open .account-dropdown { display: flex; }
+    .account-menu-item {
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 0;
+      padding: 0 16px;
+      color: rgba(255, 255, 255, .86);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-align: left;
+      text-transform: uppercase;
+    }
+    .account-menu-item svg, .icon { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+    .account-menu-item svg { width: 22px; height: 22px; stroke-width: 1.8; }
+    .account-menu-separator { height: 1px; margin: 4px 0; background: rgba(255, 255, 255, .12); }
+
+</style>
+<link rel="stylesheet" href="navigation.css"></head><body>
+<header class="topbar">
+      <a class="brand" href="index.html" aria-label="CASCADE home">
+        <img class="brand-logo" src="logo.png" alt="CASCADE Plus" />
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="Dashboard.html">Dashboard</a>
+        <a href="index.html">Order Pad</a>
+        <a href="history.html">Order History</a>
+        <a class="active" href="report.html" aria-current="page">Reports</a>
+        <a href="help.html">Help</a>
+        <div class="nav-more">
+          <button class="more-toggle" type="button" aria-haspopup="true" aria-expanded="false">More</button>
+          <div class="more-menu" role="menu">
+            <a href="pending.html" role="menuitem">Pending Order</a>
+            <a href="outofstock.html" role="menuitem">Out Of Stock</a>
+            <a href="settings.html" role="menuitem">Settings</a>
+          </div>
+        </div>
+      </nav>
+      <div class="account-menu">
+        <button class="profile-button" type="button" aria-haspopup="true" aria-expanded="false">HI, DUMMY1</button>
+        <div class="account-dropdown" role="menu">
+          <button class="account-menu-item" type="button" role="menuitem">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5.5 10.5V20h13v-9.5"></path><path d="M9.5 17h5"></path></svg>
+            Reset Password
+          </button>
+          <span class="account-menu-separator" aria-hidden="true"></span>
+          <button class="account-menu-item" type="button" role="menuitem">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="16.5" r="3"></circle><path d="m10 14 7.5-7.5"></path><path d="m15.5 8.5 2 2"></path></svg>
+            Log Out
+          </button>
+        </div>
+      </div>
+    </header>
+<main class="workspace"><div class="heading"><h1>Branch Comparison Report</h1><p>Compare ordering performance across your pharmacy branches.</p><button class="download" id="download" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 18v2h14v-2"/></svg>Download</button></div>
+<form class="filters" id="filters"><label class="field range-field"><span>Date Range <small class="range-hint" id="rangeHint" hidden>MAX 3 MONTHS</small></span><select id="dateRange" aria-label="Date range"><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="last7">7 Days</option><option value="month" selected>This Month</option><option value="custom">Custom</option></select></label><label class="field date custom-range" hidden><span>From</span><input id="from" type="date" aria-label="From date"></label><label class="field date custom-range" hidden><span>To</span><input id="to" type="date" aria-label="To date"></label><div class="field branch-field"><span>Branches</span><button class="branch-trigger" type="button" id="branchButton" aria-expanded="false" aria-controls="branchMenu">All branches</button><div class="branch-menu" id="branchMenu" hidden></div></div><button type="submit" class="go" aria-label="Search">⌕</button><button type="button" class="reset" id="reset" aria-label="Reset filters">↺</button></form>
+<p class="range-error" id="rangeError" role="alert" hidden></p>
+<section class="kpi-grid" id="kpiCards" aria-label="Branch comparison summary"></section>
+<section class="report-card" aria-label="Branch comparison"><div class="table-tools period-tools"><span id="periodLabel"></span></div><div class="table-wrap"><table class="table"><thead><tr><th>Branch Name</th><th>Orders Placed</th><th>Products Ordered</th><th>Received Qty</th><th>Overall Spend</th><th>Savings</th><th>Avg. Order Value</th><th>Top Supplier</th></tr></thead><tbody id="rows"></tbody></table></div><div class="summary"><label class="entries-picker">Show <select id="pageSize" aria-label="Entries per page"><option>10</option><option>5</option><option>25</option></select> entries</label><span id="count"></span><div class="pages" id="pages"></div></div></section>
+<section class="help"><div class="info" aria-hidden="true">i</div><div class="help-body"><div><h2>About this report</h2><p><strong>Products Ordered:</strong> Each product is counted once per pharmacy.</p><p><strong>Top Supplier:</strong> The supplier that fulfilled the most orders. All tied suppliers are shown.</p></div><div class="help-right"><div class="activity-key" aria-label="Branch activity legend"><span><i class="activity-dot" aria-hidden="true"></i>Orders placed</span><span><i class="activity-dot no-orders" aria-hidden="true"></i>No orders placed</span></div></div></div></section>
+<script>
+(() => {
+  'use strict';
+  const branches = [
+    'Pyramid Pharma Health & Beauty', 'PYRAMID HEALTHCARE LTD B4466',
+    'Woodbridge Hill Healthcare Ltd', 'Midhurst (Hanwell) Ltd',
+    'Pyramid Pharmacy Morden Hall', 'Pyramid Pharmacy Lavender Hill',
+    'Pyramid Pharmacy Westmoreland', 'Pyramid Pharmacy Iver'
+  ];
+  const suppliers = ['AAH', 'Alliance', 'B&S Distribution', 'Phoenix', 'Ethigen', 'OTC Direct'];
+  const sampleSavingRates = [0.044, 0.021, 0.031, 0.027, 0.025, 0.034, 0.030, 0.041];
+  const $ = selector => document.querySelector(selector);
+  const money = amount => '£' + amount.toLocaleString('en-GB', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const number = value => value.toLocaleString('en-GB');
+  const escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dayMs = 86400000;
+  let selected = new Set(branches), applied = [], appliedRange, page = 1, showSelectedPeriod = false;
+  const menu = $('#branchMenu'), trigger = $('#branchButton');
+
+  function dateKey(date) {
+    return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+  }
+  function parseDate(key) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return null;
+    const [year, month, day] = key.split('-').map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day ? date : null;
+  }
+  function utcKey(date) { return date.toISOString().slice(0, 10); }
+  function presetRange(value) {
+    const today = parseDate(dateKey(new Date()));
+    let start = new Date(today), end = new Date(today);
+    if (value === 'yesterday') { start = new Date(today.getTime() - dayMs); end = new Date(start); }
+    if (value === 'last7') start = new Date(today.getTime() - 6 * dayMs);
+    if (value === 'month') start = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
+    return {start: utcKey(start), end: utcKey(end)};
+  }
+  function maxEndDate(start) {
+    const targetMonth = start.getUTCMonth() + 3;
+    const first = new Date(Date.UTC(start.getUTCFullYear(), targetMonth, 1));
+    const lastDay = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), Math.min(start.getUTCDate(), lastDay)) - dayMs);
+  }
+  function readRange() {
+    if ($('#dateRange').value !== 'custom') return presetRange($('#dateRange').value);
+    const start = parseDate($('#from').value), end = parseDate($('#to').value);
+    if (!start || !end) return {error: 'Select both a start date and an end date.'};
+    if (start > end) return {error: 'The start date must be on or before the end date.'};
+    if (end > maxEndDate(start)) return {error: 'Select a date range of no more than three months.'};
+    return {start: utcKey(start), end: utcKey(end)};
+  }
+  function renderRangeControls() {
+    const custom = $('#dateRange').value === 'custom';
+    document.querySelectorAll('.custom-range').forEach(field => { field.hidden = !custom; });
+    $('#filters').classList.toggle('custom-active', custom);
+    $('#rangeHint').hidden = !custom;
+    $('#rangeError').hidden = true;
+  }
+  function hash(text) {
+    let value = 2166136261;
+    for (const char of text) value = Math.imul(value ^ char.charCodeAt(0), 16777619);
+    return value >>> 0;
+  }
+  // Deterministic sample orders make the date and branch filters demonstrable.
+  // They are not real transactions and are not connected to the project data.
+  function sampleReport(range) {
+    const start = parseDate(range.start), end = parseDate(range.end);
+    return branches.map((name, branchIndex) => {
+      let orders = 0, receivedQty = 0, spendPence = 0;
+      const distinctProducts = new Set();
+      const fulfilledOrders = Object.fromEntries(suppliers.map(s => [s, 0]));
+      for (let stamp = start.getTime(); stamp <= end.getTime(); stamp += dayMs) {
+        const day = new Date(stamp), seed = hash(`${utcKey(day)}|${branchIndex}`);
+        if ((branchIndex === 7 && seed % 5 !== 0) || (day.getUTCDay() === 0 && seed % 3 !== 0)) continue;
+        const count = 1 + seed % 6;
+        for (let i = 0; i < count; i++) {
+          const h = hash(`${utcKey(day)}|${branchIndex}|${i}`), lines = 2 + h % 8;
+          orders++; receivedQty += lines * (1 + (h >>> 5) % 3);
+          for (let line = 0; line < lines; line++) distinctProducts.add(hash(`${utcKey(day)}|${branchIndex}|${i}|${line}|product`) % 128);
+          spendPence += lines * (850 + (h >>> 8) % 1700);
+          const orderSupplier = suppliers[(h >>> 12) % suppliers.length];
+          fulfilledOrders[orderSupplier]++;
+        }
+      }
+      const highest = Math.max(...Object.values(fulfilledOrders));
+      const topSupplier = highest ? suppliers.filter(s => fulfilledOrders[s] === highest).join(', ') : '—';
+      return {name, orders, productsOrdered: distinctProducts.size, receivedQty, spend: spendPence / 100,
+        savings: Math.round(spendPence * sampleSavingRates[branchIndex]) / 100, topSupplier};
+    });
+  }
+  function drawMenu() {
+    menu.innerHTML = '<label><input type="checkbox" id="allBranches"> <strong>All branches</strong></label>' +
+      branches.map((name, index) => `<label><input type="checkbox" data-index="${index}" ${selected.has(name) ? 'checked' : ''}>${escapeHtml(name)}</label>`).join('');
+    const all = $('#allBranches');
+    all.checked = selected.size === branches.length;
+    all.indeterminate = selected.size > 0 && selected.size < branches.length;
+    trigger.textContent = selected.size === branches.length ? 'All branches' : `${selected.size} ${selected.size === 1 ? 'branch' : 'branches'} selected`;
+    all.onchange = () => { selected = all.checked ? new Set(branches) : new Set(); drawMenu(); };
+    menu.querySelectorAll('[data-index]').forEach(input => { input.onchange = () => {
+      const name = branches[Number(input.dataset.index)];
+      input.checked ? selected.add(name) : selected.delete(name); drawMenu();
+    }; });
+  }
+  function drawKpis() {
+    const metrics = [
+      {title:'Highest Spend', value:x=>x.spend, format:money},
+      {title:'Most Orders', value:x=>x.orders, format:number},
+      {title:'Highest Savings', value:x=>x.savings, format:money},
+      {title:'Most Products Ordered', value:x=>x.productsOrdered, format:number},
+      {title:'Highest Average Order Value', value:x=>x.orders ? x.spend / x.orders : null, format:money}
+    ];
+    $('#kpiCards').innerHTML = metrics.map(metric => {
+      const eligible = applied.map(row => ({row, value: metric.value(row)})).filter(item => item.value !== null && item.row.orders > 0);
+      const highest = eligible.length ? Math.max(...eligible.map(item => item.value)) : null;
+      const leaders = highest === null ? [] : eligible.filter(item => Math.abs(item.value - highest) < 0.000001).map(item => item.row.name);
+      return `<article class="kpi-card"><div class="kpi-content"><div class="kpi-label">${escapeHtml(metric.title)}</div><div class="kpi-value">${highest === null ? '—' : metric.format(highest)}</div><div class="kpi-branch" title="${escapeHtml(leaders.join(', '))}">${leaders.length ? escapeHtml(leaders.join(', ')) : 'No orders for this period'}</div></div></article>`;
+    }).join('');
+  }
+  function draw() {
+    const size = Number($('#pageSize').value), total = applied.length, count = Math.max(1, Math.ceil(total / size));
+    page = Math.min(page, count);
+    const start = (page - 1) * size, visible = applied.slice(start, start + size);
+    $('#rows').innerHTML = visible.length ? visible.map(x => `<tr><td><div class="branch-cell"><span class="activity-dot ${x.orders ? '' : 'no-orders'}" tabindex="0" role="img" aria-label="${x.orders ? 'Orders placed' : 'No orders placed'}" title="${x.orders ? 'Orders placed' : 'No orders placed'}"></span><span>${escapeHtml(x.name)}</span></div></td><td>${number(x.orders)}</td><td>${number(x.productsOrdered)}</td><td>${number(x.receivedQty)}</td><td>${money(x.spend)}</td><td>${money(x.savings)}</td><td>${x.orders ? money(x.spend / x.orders) : '—'}</td><td>${escapeHtml(x.topSupplier)}</td></tr>`).join('') : '<tr><td class="empty" colspan="8">No branches match the selected filters.</td></tr>';
+    $('#count').textContent = total ? `Showing ${start + 1} to ${start + visible.length} of ${total} entries` : 'Showing 0 to 0 of 0 entries';
+    $('#pages').innerHTML = `<button data-page="${page - 1}" ${page === 1 ? 'disabled' : ''} aria-label="Previous page">‹</button>` + Array.from({length:count}, (_, i) => `<button data-page="${i+1}" class="${page === i+1 ? 'active' : ''}">${i+1}</button>`).join('') + `<button data-page="${page+1}" ${page === count ? 'disabled' : ''} aria-label="Next page">›</button>`;
+    const format = key => new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(parseDate(key));
+    $('#periodLabel').textContent = showSelectedPeriod && appliedRange ? `Selected period: ${format(appliedRange.start)} to ${format(appliedRange.end)}` : '';
+    $('#pages').querySelectorAll('[data-page]').forEach(button => { button.onclick = () => { page = Number(button.dataset.page); draw(); }; });
+    drawKpis();
+  }
+  function apply(showPeriod = true) {
+    const range = readRange();
+    if (range.error) { $('#rangeError').textContent = range.error; $('#rangeError').hidden = false; return; }
+    $('#rangeError').hidden = true;
+    appliedRange = range;
+    showSelectedPeriod = showPeriod;
+    applied = sampleReport(range).filter(row => selected.has(row.name));
+    page = 1;
+    draw();
+  }
+  trigger.onclick = () => { menu.hidden = !menu.hidden; trigger.setAttribute('aria-expanded', String(!menu.hidden)); };
+  document.addEventListener('click', event => { if (!event.target.closest('.branch-field')) { menu.hidden = true; trigger.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') { menu.hidden = true; trigger.setAttribute('aria-expanded', 'false'); } });
+  $('#dateRange').onchange = renderRangeControls;
+  $('#filters').onsubmit = event => { event.preventDefault(); menu.hidden = true; trigger.setAttribute('aria-expanded', 'false'); apply(); };
+  $('#reset').onclick = () => {
+    HTMLFormElement.prototype.reset.call($('#filters'));
+    selected = new Set(branches);
+    const defaults = presetRange('month'); $('#from').value = defaults.start; $('#to').value = defaults.end;
+    drawMenu(); renderRangeControls(); apply(false);
+  };
+  $('#pageSize').onchange = () => { page = 1; draw(); };
+  $('#download').onclick = () => {
+    const rows = [['Branch Name','Activity','Orders Placed','Products Ordered','Received Qty','Overall Spend','Savings','Average Order Value','Top Supplier'],
+      ...applied.map(x => [x.name,x.orders ? 'Active' : 'Inactive',x.orders,x.productsOrdered,x.receivedQty,x.spend.toFixed(2),x.savings.toFixed(2),x.orders ? (x.spend / x.orders).toFixed(2) : '',x.topSupplier])];
+    const csv = rows.map(row => row.map(value => '"' + String(value).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+    a.download = 'branch-comparison-report.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  const defaults = presetRange('month'); $('#from').value = defaults.start; $('#to').value = defaults.end;
+  drawMenu(); renderRangeControls(); apply(false);
+})();
+
+</script><script src="account-menu.js"></script></body></html>
