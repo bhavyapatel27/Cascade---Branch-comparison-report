@@ -39,10 +39,12 @@
 .kpi-card:nth-child(4){--metric-color:#8c58d5;--bar-color:#f3edfb}
 .kpi-card:nth-child(5){--metric-color:#427ed2;--bar-color:#eaf1fa}
 .kpi-card .kpi-value{color:var(--metric-color)}
+.kpi-card{text-align:left;color:inherit;font:inherit;cursor:pointer}.kpi-card:not(:disabled):hover{border-color:#008461}.kpi-card.is-selected{border:2px solid #007b59;box-shadow:0 0 0 2px #d8f3e8}.kpi-card:disabled{cursor:not-allowed;opacity:.65}.kpi-label,.kpi-value{display:block}.card-filter-status{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;color:#344054}.card-filter-status button{border:0;background:transparent;color:#007b59;text-decoration:underline;font-weight:700;padding:4px}.kpi-action{display:inline-block;margin-top:9px;color:#007b59;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:2px}.kpi-card:disabled .kpi-action{color:#62758a;text-decoration:none}.kpi-card:not(:disabled):hover .kpi-action{color:#00553f}
+.kpi-card{min-height:0;padding:14px 16px}.kpi-bottom{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px}.kpi-action{margin-top:0}
 .kpi-card:after{background:var(--bar-color);box-shadow:-14px 7px var(--bar-color),14px -8px var(--bar-color)}
 .period-tools:has(#periodLabel:empty){display:none}
 /* Match the table and card typography used by the other reports. */
-.kpi-card{min-height:138px}
+.kpi-card{min-height:0}
 .kpi-label{font-size:20px;font-weight:700;line-height:1.3;min-height:0;margin-bottom:6px}
 .kpi-value{font-size:24px}
 .kpi-branch{font-size:15px;line-height:1.4;display:block;overflow:visible;overflow-wrap:anywhere}
@@ -217,7 +219,7 @@
 <form class="filters" id="filters"><label class="field range-field"><span>Date Range <small class="range-hint" id="rangeHint" hidden>MAX 3 MONTHS</small></span><select id="dateRange" aria-label="Date range"><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="last7">7 Days</option><option value="month" selected>This Month</option><option value="custom">Custom</option></select></label><label class="field date custom-range" hidden><span>From</span><input id="from" type="date" aria-label="From date"></label><label class="field date custom-range" hidden><span>To</span><input id="to" type="date" aria-label="To date"></label><div class="field branch-field"><span>Pharmacy</span><button class="branch-trigger" type="button" id="branchButton" aria-expanded="false" aria-controls="branchMenu">All Pharmacies</button><div class="branch-menu" id="branchMenu" hidden></div></div><button type="submit" class="go" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg></button><button type="button" class="reset" id="reset" aria-label="Reset filters" title="Reset filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg></button></form>
 <p class="range-error" id="rangeError" role="alert" hidden></p>
 <section class="kpi-grid" id="kpiCards" aria-label="Pharmacy comparison summary"></section>
-<section class="report-card" aria-label="Pharmacy comparison results"><div class="table-tools period-tools"><span id="periodLabel"></span></div><div class="table-wrap"><table class="table"><thead><tr><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="name">Pharmacy Name <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="orders">Orders Placed <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="productsOrdered">Products Ordered <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="receivedQty">Received Qty <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="spend">Overall Spend <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="savings">Savings <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="averageOrderValue">Avg. Order Value <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="topSupplier">Top Supplier <span aria-hidden="true">↕</span></button></th></tr></thead><tbody id="rows"></tbody></table></div><div class="summary"><label class="entries-picker">Show <select id="pageSize" aria-label="Entries per page"><option>10</option><option>5</option><option>25</option></select> entries</label><span id="count"></span><div class="pages" id="pages"></div></div></section>
+<section class="report-card" aria-label="Pharmacy comparison results"><div class="table-tools period-tools"><span id="periodLabel"></span></div><div class="card-filter-status" id="cardFilterStatus" role="status" hidden><span id="cardFilterText"></span><button type="button" id="clearCardFilter">Clear</button></div><div class="table-wrap"><table class="table"><thead><tr><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="name">Pharmacy Name <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="orders">Orders Placed <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="productsOrdered">Products Ordered <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="receivedQty">Received Qty <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="spend">Overall Spend <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="savings">Savings <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="averageOrderValue">Avg. Order Value <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="topSupplier">Top Supplier <span aria-hidden="true">↕</span></button></th></tr></thead><tbody id="rows"></tbody></table></div><div class="summary"><label class="entries-picker">Show <select id="pageSize" aria-label="Entries per page"><option>10</option><option>5</option><option>25</option></select> entries</label><span id="count"></span><div class="pages" id="pages"></div></div></section>
 <section class="help" aria-labelledby="reportInfoTitle"><div class="info" aria-hidden="true">i</div><div class="help-body"><div class="help-intro"><h2 id="reportInfoTitle">About this report</h2><p><strong>Products Ordered:</strong> Each product is counted once per pharmacy.</p><p><strong>Top Supplier:</strong> The supplier that fulfilled the most orders. All tied suppliers are shown.</p></div><div class="help-formula"><strong>Average Order Value = Total Spend ÷ Number of Orders</strong></div><div class="help-right"><p>All figures are based on the selected period.</p><div class="activity-key" aria-label="Pharmacy activity legend"><span><i class="activity-dot" aria-hidden="true"></i>Orders placed</span><span><i class="activity-dot no-orders" aria-hidden="true"></i>No orders placed</span></div></div></div></section>
 <footer class="footer">&copy; 2019-2026 Cascade Plus. All rights reserved. Powered by LuxshTech.</footer>
 <script>
@@ -236,7 +238,7 @@
   const number = value => value.toLocaleString('en-GB');
   const escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const dayMs = 86400000;
-  let selected = new Set(branches), applied = [], appliedRange, page = 1, showSelectedPeriod = false, sortKey = null, sortAscending = true;
+  let selected = new Set(branches), applied = [], appliedRange, page = 1, showSelectedPeriod = false, sortKey = null, sortAscending = true, selectedMetric = null;
   const menu = $('#branchMenu'), trigger = $('#branchButton');
 
   function dateKey(date) {
@@ -325,25 +327,40 @@
     }; });
     menu.scrollTop = previousScroll;
   }
-  function drawKpis() {
-    const metrics = [
+  const metrics = [
       {title:'Highest Spend', value:x=>x.spend, format:money},
       {title:'Most Orders', value:x=>x.orders, format:number},
       {title:'Highest Savings', value:x=>x.savings, format:money},
       {title:'Most Products Ordered', value:x=>x.productsOrdered, format:number},
       {title:'Highest Average Order Value', value:x=>x.orders ? x.spend / x.orders : null, format:money}
     ];
-    $('#kpiCards').innerHTML = metrics.map(metric => {
-      const eligible = applied.map(row => ({row, value: metric.value(row)})).filter(item => item.value !== null && item.row.orders > 0);
-      const highest = eligible.length ? Math.max(...eligible.map(item => item.value)) : null;
-      const leaders = highest === null ? [] : eligible.filter(item => Math.abs(item.value - highest) < 0.000001).map(item => item.row.name);
-      return `<article class="kpi-card"><div class="kpi-content"><div class="kpi-label">${escapeHtml(metric.title)}</div><div class="kpi-value">${highest === null ? '—' : metric.format(highest)}</div><div class="kpi-branch" title="${escapeHtml(leaders.join(', '))}">${leaders.length ? escapeHtml(leaders.join(', ')) : 'No orders for this period'}</div></div></article>`;
+  function leadersFor(metric) {
+    const eligible = applied.map(row => ({row, value: metric.value(row)})).filter(item => item.value !== null && item.row.orders > 0);
+    const highest = eligible.length ? Math.max(...eligible.map(item => item.value)) : null;
+    return {highest, leaders: highest === null ? [] : eligible.filter(item => Math.abs(item.value - highest) < 0.000001).map(item => item.row.name)};
+  }
+  function visibleRows() {
+    if (selectedMetric === null) return applied;
+    const leaders = new Set(leadersFor(metrics[selectedMetric]).leaders);
+    return applied.filter(row => leaders.has(row.name));
+  }
+  function drawKpis() {
+    $('#kpiCards').innerHTML = metrics.map((metric, index) => {
+      const {highest} = leadersFor(metric);
+      return `<button type="button" class="kpi-card${selectedMetric === index ? ' is-selected' : ''}" data-metric="${index}" aria-pressed="${selectedMetric === index}" ${highest === null ? 'disabled' : ''}><span class="kpi-content"><span class="kpi-label">${escapeHtml(metric.title)}</span><span class="kpi-bottom"><span class="kpi-value">${highest === null ? '—' : metric.format(highest)}</span><span class="kpi-action">${highest === null ? 'No orders available' : selectedMetric === index ? 'Show all pharmacies ←' : 'See details →'}</span></span></span></button>`;
     }).join('');
+    $('#kpiCards').querySelectorAll('[data-metric]').forEach(button => { button.onclick = () => {
+      const index = Number(button.dataset.metric);
+      selectedMetric = selectedMetric === index ? null : index;
+      page = 1; draw();
+      $('#kpiCards').querySelector(`[data-metric="${index}"]`).focus();
+    }; });
   }
   function sortedRows() {
-    if (!sortKey) return applied.slice();
+    const rows = visibleRows();
+    if (!sortKey) return rows.slice();
     const getValue = row => sortKey === 'averageOrderValue' ? (row.orders ? row.spend / row.orders : null) : row[sortKey];
-    return applied.slice().sort((a, b) => {
+    return rows.slice().sort((a, b) => {
       const left = getValue(a), right = getValue(b);
       if (left === null || right === null) return left === right ? 0 : left === null ? 1 : -1;
       const comparison = typeof left === 'number' ? left - right : String(left).localeCompare(String(right), 'en-GB', {sensitivity:'base'});
@@ -351,7 +368,9 @@
     });
   }
   function draw() {
-    const size = Number($('#pageSize').value), total = applied.length, count = Math.max(1, Math.ceil(total / size));
+    const size = Number($('#pageSize').value), total = visibleRows().length, count = Math.max(1, Math.ceil(total / size));
+    $('#cardFilterStatus').hidden = selectedMetric === null;
+    $('#cardFilterText').textContent = selectedMetric === null ? '' : `Showing: ${metrics[selectedMetric].title}`;
     page = Math.min(page, count);
     const start = (page - 1) * size, visible = sortedRows().slice(start, start + size);
     document.querySelectorAll('.sort-button').forEach(button => {
@@ -372,6 +391,7 @@
     if (range.error) { $('#rangeError').textContent = range.error; $('#rangeError').hidden = false; return; }
     $('#rangeError').hidden = true;
     appliedRange = range;
+    selectedMetric = null;
     showSelectedPeriod = showPeriod;
     applied = sampleReport(range).filter(row => selected.has(row.name));
     page = 1;
@@ -390,6 +410,7 @@
     drawMenu(); renderRangeControls(); apply(false);
   };
   $('#pageSize').onchange = () => { page = 1; draw(); };
+  $('#clearCardFilter').onclick = () => { selectedMetric = null; page = 1; draw(); };
   document.querySelectorAll('.sort-button').forEach(button => { button.onclick = () => {
     if (sortKey !== button.dataset.sort) { sortKey = button.dataset.sort; sortAscending = true; }
     else if (sortAscending) { sortAscending = false; }
