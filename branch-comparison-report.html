@@ -22,10 +22,14 @@
 .filters .field,.filters.custom-active .range-field{width:100%;min-width:0}
 .filters .field select,.filters .field input,.filters.custom-active .date input{flex:1;width:100%;min-width:0}
 .filters .branch-menu input[type="checkbox"]{flex:0 0 15px;width:15px;height:15px;margin:0}
+.branch-menu{padding:0 5px 5px}
+.branch-menu label.all-pharmacies{position:sticky;top:0;z-index:1;border-radius:0;background:#fff;border-bottom:1px solid #d9e0e8}
+.branch-menu label.all-pharmacies:hover{background:#e8f7ef}
 .branch-trigger{min-width:0;background:transparent}
 .filters .branch-field{outline:1px solid #c3d2df;outline-offset:-1px}
 .download svg{color:#008160;flex:none}
 .heading{align-items:baseline}
+.heading p{color:#667085;font-size:14px;font-weight:600}
 .heading .download{align-self:center}
 .go,.reset{display:inline-flex;align-items:center;justify-content:center;padding:0}
 .go svg,.reset svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -307,7 +311,8 @@
     });
   }
   function drawMenu() {
-    menu.innerHTML = '<label><input type="checkbox" id="allBranches"> <strong>All Pharmacies</strong></label>' +
+    const previousScroll = menu.scrollTop;
+    menu.innerHTML = '<label class="all-pharmacies"><input type="checkbox" id="allBranches"> <strong>All Pharmacies</strong></label>' +
       branches.map((name, index) => `<label><input type="checkbox" data-index="${index}" ${selected.has(name) ? 'checked' : ''}>${escapeHtml(name)}</label>`).join('');
     const all = $('#allBranches');
     all.checked = selected.size === branches.length;
@@ -318,6 +323,7 @@
       const name = branches[Number(input.dataset.index)];
       input.checked ? selected.add(name) : selected.delete(name); drawMenu();
     }; });
+    menu.scrollTop = previousScroll;
   }
   function drawKpis() {
     const metrics = [
