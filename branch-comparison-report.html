@@ -24,6 +24,8 @@
 .filters .branch-menu input[type="checkbox"]{flex:0 0 15px;width:15px;height:15px;margin:0}
 .branch-trigger{min-width:0}
 .download svg{color:#008160;flex:none}
+.heading{align-items:baseline}
+.heading .download{align-self:center}
 .go,.reset{display:inline-flex;align-items:center;justify-content:center;padding:0}
 .go svg,.reset svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kpi-card:nth-child(1){--metric-color:#e89a36;--bar-color:#fcf4e8}
@@ -36,9 +38,9 @@
 .period-tools:has(#periodLabel:empty){display:none}
 /* Match the table and card typography used by the other reports. */
 .kpi-card{min-height:138px}
-.kpi-label{font-size:17px;line-height:1.3;min-height:0;margin-bottom:6px}
+.kpi-label{font-size:20px;font-weight:700;line-height:1.3;min-height:0;margin-bottom:6px}
 .kpi-value{font-size:24px}
-.kpi-branch{font-size:13px;line-height:1.4;display:block;overflow:visible;overflow-wrap:anywhere}
+.kpi-branch{font-size:15px;line-height:1.4;display:block;overflow:visible;overflow-wrap:anywhere}
 .report-card{padding:12px 10px 10px;border-radius:8px;background:rgba(255,255,255,.97);box-shadow:0 8px 22px rgba(23,33,47,.08)}
 .table-wrap{overflow-x:auto;border:0;border-radius:0}
 .table{min-width:1080px;font-size:14px}
@@ -381,8 +383,9 @@
   };
   $('#pageSize').onchange = () => { page = 1; draw(); };
   document.querySelectorAll('.sort-button').forEach(button => { button.onclick = () => {
-    if (sortKey === button.dataset.sort) sortAscending = !sortAscending;
-    else { sortKey = button.dataset.sort; sortAscending = true; }
+    if (sortKey !== button.dataset.sort) { sortKey = button.dataset.sort; sortAscending = true; }
+    else if (sortAscending) { sortAscending = false; }
+    else { sortKey = null; sortAscending = true; }
     page = 1; draw();
   }; });
   $('#download').onclick = () => {
