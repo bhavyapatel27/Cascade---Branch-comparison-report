@@ -28,6 +28,12 @@
 .branch-trigger{min-width:0;background:transparent}
 .filters .branch-field{outline:1px solid #c3d2df;outline-offset:-1px}
 .download svg{color:#008160;flex:none}
+.download-menu{position:relative;align-self:center;flex:none}
+.download{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.download .download-caret{margin:0;color:#0c1c31;font-size:12px}
+.download-options{position:absolute;top:calc(100% + 7px);right:0;z-index:30;min-width:150px;padding:6px;border:1px solid #d9e0e8;border-radius:7px;background:#fff;box-shadow:0 8px 22px rgba(23,33,47,.12)}
+.download-options button{display:block;width:100%;border:0;border-radius:5px;padding:9px 10px;background:#fff;color:#17212f;text-align:left;font-size:14px}
+.download-options button:hover,.download-options button:focus-visible{background:#ecfdf5;color:#065f46}
 .heading{align-items:baseline}
 .heading p{color:#667085;font-size:14px;font-weight:600}
 .heading .download{align-self:center}
@@ -57,7 +63,7 @@
 .table tbody tr:hover td{background:#f6fffb}
 .sort-button{border:0;padding:0;background:transparent;color:inherit;font:inherit;text-align:left;white-space:nowrap}
 .sort-button span{font-size:12px;font-weight:400}
-.sort-button:hover,.sort-button:focus-visible{color:#004f3b;text-decoration:underline}
+.sort-button:hover,.sort-button:focus-visible{color:#004f3b;text-decoration:none}
 .summary{min-height:48px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:center;margin-top:0;padding:10px 2px 0;color:#344054;font-size:14px;font-weight:600}
 .summary #count{text-align:center}.summary .pages{justify-content:flex-end}
 .entries-picker{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#061a33;font-size:13px;font-weight:600}
@@ -66,6 +72,24 @@
 @media(max-width:1050px){.filters.custom-active{grid-template-columns:repeat(3,minmax(0,1fr))}.filters:not(.custom-active){grid-template-columns:repeat(2,minmax(0,1fr)) 39px 39px}}
 @media(max-width:700px){.filters.custom-active,.filters:not(.custom-active){grid-template-columns:repeat(2,minmax(0,1fr))}.summary{grid-template-columns:1fr 1fr}.summary #count{text-align:right}.summary .pages{grid-column:1/-1}.help-body{grid-template-columns:1fr;align-items:stretch}.help-right{padding:8px 0 0}}
 .help-body{grid-template-columns:minmax(220px,1fr) minmax(250px,1.2fr) minmax(220px,1fr);gap:18px;align-items:start}.help-formula{align-self:center;border:1px solid #b7dfd3;border-radius:6px;padding:10px 12px;text-align:center;color:#006c4c;font-size:12px;line-height:1.4}.help-formula span{display:block;color:#526579;font-weight:400;margin-top:2px}.help-right{border:0;padding:0}.help-right .activity-key{margin-top:6px}@media(max-width:900px){.help-body{grid-template-columns:1fr;gap:10px}.help-right{border:0;padding:0}}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html,body{width:100%;margin:0;background:#f3f6f5}
+ .topbar,.heading,.filters,.range-error,.footer,.download-menu,.card-filter-status button,.kpi-action{display:none!important}
+ .workspace{width:100%;max-width:none;margin:0;padding:0}
+ .kpi-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px;margin-bottom:10px;break-inside:avoid}
+ .kpi-card{min-height:0;padding:8px;box-shadow:none;break-inside:avoid}
+ .kpi-label{font-size:10px;margin-bottom:3px}.kpi-value{font-size:13px}
+ .report-card,.help{box-shadow:none;break-inside:avoid}
+ .report-card{padding:8px}.table-wrap{overflow:visible}
+ .table{min-width:0;width:100%;font-size:8px}
+ .table th,.table td{height:auto;padding:4px;font-size:8px;white-space:normal}
+ .sort-button{white-space:normal}.summary{font-size:9px}
+ .entries-picker{font-size:9px}.entries-picker select{min-width:38px;min-height:20px;font-size:9px}
+ .pages button{min-width:20px;height:20px;font-size:9px}
+ .help{margin-top:8px;padding:8px}.help p,.help-formula,.activity-key{font-size:8px}.help h2{font-size:10px}
+}
 </style><style>:root{--green:#047857;--ink:#17212f}    .app-shell { min-height: 100vh; }
     .topbar {
       min-height: 64px;
@@ -201,7 +225,7 @@
         </div>
       </nav>
       <div class="account-menu">
-        <button class="profile-button" type="button" aria-haspopup="true" aria-expanded="false">HI, DUMMY1</button>
+        <button class="profile-button" type="button" aria-haspopup="true" aria-expanded="false">Hi, Head</button>
         <div class="account-dropdown" role="menu">
           <button class="account-menu-item" type="button" role="menuitem">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5.5 10.5V20h13v-9.5"></path><path d="M9.5 17h5"></path></svg>
@@ -215,7 +239,7 @@
         </div>
       </div>
     </header>
-<main class="workspace"><div class="heading"><h1>Branch Comparison Report</h1><p>Compare ordering performance across your pharmacies.</p><button class="download" id="download" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 18v2h14v-2"/></svg>Download</button></div>
+<main class="workspace"><div class="heading"><h1>Branch Comparison Report</h1><p>Compare ordering performance across your pharmacies.</p><div class="download-menu"><button class="download" id="download" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="downloadOptions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 18v2h14v-2"/></svg>Download <span class="download-caret" aria-hidden="true">▾</span></button><div class="download-options" id="downloadOptions" role="menu" hidden><button type="button" role="menuitem" id="downloadCsv">Download CSV</button><button type="button" role="menuitem" id="printPdf">Print / PDF</button></div></div></div>
 <form class="filters" id="filters"><label class="field range-field"><span>Date Range <small class="range-hint" id="rangeHint" hidden>MAX 3 MONTHS</small></span><select id="dateRange" aria-label="Date range"><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="last7">7 Days</option><option value="month" selected>This Month</option><option value="custom">Custom</option></select></label><label class="field date custom-range" hidden><span>From</span><input id="from" type="date" aria-label="From date"></label><label class="field date custom-range" hidden><span>To</span><input id="to" type="date" aria-label="To date"></label><div class="field branch-field"><span>Pharmacy</span><button class="branch-trigger" type="button" id="branchButton" aria-expanded="false" aria-controls="branchMenu">All Pharmacies</button><div class="branch-menu" id="branchMenu" hidden></div></div><button type="submit" class="go" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg></button><button type="button" class="reset" id="reset" aria-label="Reset filters" title="Reset filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg></button></form>
 <p class="range-error" id="rangeError" role="alert" hidden></p>
 <section class="kpi-grid" id="kpiCards" aria-label="Pharmacy comparison summary"></section>
@@ -417,7 +441,15 @@
     else { sortKey = null; sortAscending = true; }
     page = 1; draw();
   }; });
-  $('#download').onclick = () => {
+  const downloadMenu = $('.download-menu'), downloadToggle = $('#download'), downloadOptions = $('#downloadOptions');
+  function closeDownloadMenu() { downloadOptions.hidden = true; downloadToggle.setAttribute('aria-expanded', 'false'); }
+  downloadToggle.onclick = () => { downloadOptions.hidden = !downloadOptions.hidden; downloadToggle.setAttribute('aria-expanded', String(!downloadOptions.hidden)); };
+  document.addEventListener('click', event => { if (!downloadMenu.contains(event.target)) closeDownloadMenu(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !downloadOptions.hidden) { closeDownloadMenu(); downloadToggle.focus(); } });
+  window.addEventListener('beforeprint', closeDownloadMenu);
+  $('#printPdf').onclick = () => { closeDownloadMenu(); requestAnimationFrame(() => window.print()); };
+  $('#downloadCsv').onclick = () => {
+    closeDownloadMenu();
     const rows = [['Pharmacy Name','Order Activity','Orders Placed','Products Ordered','Received Qty','Overall Spend','Savings','Average Order Value','Top Supplier'],
       ...sortedRows().map(x => [x.name,x.orders ? 'Orders placed' : 'No orders placed',x.orders,x.productsOrdered,x.receivedQty,x.spend.toFixed(2),x.savings.toFixed(2),x.orders ? (x.spend / x.orders).toFixed(2) : '',x.topSupplier])];
     const csv = rows.map(row => row.map(value => '"' + String(value).replace(/"/g, '""') + '"').join(',')).join('\r\n');
